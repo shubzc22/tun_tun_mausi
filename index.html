@@ -161,9 +161,9 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <div id="door" role="dialog" aria-label="Surprise door">
   <div class="glow"></div>
   <div class="sign">Knock knock!</div>
-  <div class="behind" id="behindText">Surpriseeeeee !</div>
-  <!--<div class="leaf l"></div>
-  <div class="leaf r"></div>-->
+  <div class="behind" id="behindText">Surprise !</div>
+  <div class="leaf l"></div>
+  <div class="leaf r"></div>
   <button class="tap" id="tap" type="button">Tap to open</button>
 </div>
 
@@ -184,8 +184,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
   <section class="scene" id="s-photos">
     <div class="in">
-      <h2 class="h2"><mark>Us, mostly</mark></h2>
-      <p class="lead" style="margin-top:8px">swipe karo, yaadein hain</p>
+      <h2 class="h2"><mark>My, Pretty</mark></h2>
+      <p class="lead" style="margin-top:8px">Liitle Baby 🫶</p>
     </div>
     <div class="strip" id="strip"></div>
     <div class="nav">
@@ -198,7 +198,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
   <section class="scene" id="s-cake">
     <div class="in">
-      <h2 class="h2"><mark>Wish maango</mark></h2>
+      <h2 class="h2"><mark>wish you many many happy returns of the day !</mark></h2>
     </div>
     <div class="cake" id="cake">
       <div class="candles">
@@ -218,26 +218,26 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
   <div class="bar" id="bar" hidden>
     <button class="btn back" id="back" type="button" aria-label="Pichla page" hidden>←</button>
-    <button class="btn go" id="go" type="button">Aage →</button>
+    <button class="btn go" id="go" type="button">Next →</button>
   </div>
 </main>
 
 <script>
 /* ========== EDIT THESE ========== */
-var NAME = "Her Name";               // uska naam
-var FROM = "Your Name";              // tera naam
-var SUBLINE = "Aaj ka din sirf tera hai.";
+var NAME = "Shraddha";               // uska naam
+var FROM = "Your's Only 💝";              // tera naam
+var SUBLINE = "";
 var PHOTOS = [                       // 4-5 photos: image address ya data URI. Khali ho toh tap karke test photo chun sakte ho.
-  {src:"", caption:"Yaad hai ye din?"},
-  {src:"", caption:"Meri favourite"},
-  {src:"", caption:"Full pagal"},
-  {src:"", caption:"Best trip ever"},
-  {src:"", caption:"Always you"}
+  {src:"imgs/pic1.png", caption:"Every"},
+  {src:"imgs/pic2.png", caption:"Moment"},
+  {src:"imgs/pic3.png", caption:"With"},
+  {src:"imgs/pic4.png", caption:"You"},
+  {src:"imgs/pic5.png", caption:"Matters !"}
 ];
 var QUOTES = [                       // har quote ka alag page banega
-  {t:"You are the reason my phone gallery has no space left.", by:"- facts"},
-  {t:"Another year older, still the best thing that ever happened to me.", by:"- me, honestly"},
-  {t:"Birthdays are nature's way of telling you to eat more cake.", by:"- cake, probably"}
+  {t:"are the reason behind my smile.", by:"- Baby 🥰"},
+  {t:"make every moment worth remembering.", by:"- Mau 💋"},
+  {t:"deserve all the happiness in the world.", by:"- My Love 🫂"}
 ];
 var WISH = "Happy Birthday, ";
 /* ================================= */
@@ -256,8 +256,8 @@ spans($("hbd"),"Happy Birthday");
 spans($("name"),NAME);
 $("name").setAttribute("aria-label",NAME);
 $("sub").textContent=SUBLINE;
-$("behindText").textContent="Surprise, "+NAME+"!";
-$("from").textContent="- with love, "+FROM;
+$("behindText").textContent="Surpriseee !";
+$("from").textContent="- From, "+FROM;
 
 /* ---- photos ---- */
 var colors=["#19e0b0","#ffd400","#ff9ec0","#8fb0ff","#ffb347"];
@@ -270,7 +270,7 @@ PHOTOS.forEach(function(p,i){
   function show(src){box.textContent="";var im=new Image();im.src=src;im.alt=p.caption;box.appendChild(im)}
   if(p.src){show(p.src)}else{
     var ph=document.createElement("span");ph.className="ph";
-    ph.innerHTML="<b>"+(i+1)+"</b>photo yahan aayegi";box.appendChild(ph);
+    ph.innerHTML="";box.appendChild(ph);//photo yaha 
   }
   var cap=document.createElement("span");cap.className="cap";cap.textContent=p.caption;
   b.appendChild(box);b.appendChild(cap);
@@ -302,7 +302,7 @@ QUOTES.forEach(function(q,i){
   var s=document.createElement("section");
   s.className="scene "+qClass[i%qClass.length];
   var inn=document.createElement("div");inn.className="in";
-  var tag=document.createElement("span");tag.className="qtag";tag.textContent="Quote "+(i+1)+" of "+QUOTES.length;
+  var tag=document.createElement("span");tag.className="qtag";tag.textContent="You ❤️";
   var box=document.createElement("blockquote");box.className="qbox";box.style.margin="22px 0 0";
   var p=document.createElement("p");p.textContent=q.t;
   var sm=document.createElement("small");sm.textContent=q.by;
@@ -346,7 +346,7 @@ function go(n,isBack){
 function syncBar(){
   $("back").hidden=cur===0;
   var last=cur===scenes.length-1;
-  $("go").textContent=last?"Phir se ↺":"Aage →";
+  $("go").textContent=last?"Again ↺":"Next →";
 }
 $("go").addEventListener("click",function(){
   if(cur===scenes.length-1){blown=true;resetCake();go(0,false)}else go(cur+1,false);
