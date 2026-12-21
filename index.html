@@ -1,4 +1,40 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><style>
+    html {
+        display: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+</style>
+
+<script>
+    const password = prompt("Enter password to continue:");
+
+    if (password === "Mylove@1912") {
+        document.documentElement.style.display = "block";
+    }
+
+    // Disable right click
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    // Disable keyboard shortcuts
+    document.addEventListener("keydown", function (e) {
+        if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey &&
+                ["i", "j", "c"].includes(e.key.toLowerCase())) ||
+            (e.ctrlKey &&
+                ["u", "s", "c"].includes(e.key.toLowerCase()))
+        ) {
+            e.preventDefault();
+        }
+    });
+
+    // Disable copying and dragging
+    document.addEventListener("copy", e => e.preventDefault());
+    document.addEventListener("dragstart", e => e.preventDefault());
+</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Birthday surprise</title>
 <meta name="claude:search" content="A mobile birthday surprise website made of separate full-screen pages. A pink door opens on tap, then each tap on the next button moves to a new page with its own colour and transition: a name page, a swipeable polaroid photo page, one page per quote, and a cake page with candles to blow out. Funky pop-art party look with confetti.">
 <meta name="claude:viewport-fit-sides" content="cover">
